@@ -63,9 +63,6 @@ main(int argc, char* argv[])
     // parse again so you can override default values from the command line
     cmd.Parse(argc, argv);
 
-    NS_ABORT_MSG_IF(ueDistance < 0 || ueSpeed < 0,
-                    "ueDistance and ueSpeed must be nonnegative");
-
     if (useCa)
     {
         Config::SetDefault("ns3::LteHelper::UseCa", BooleanValue(useCa));

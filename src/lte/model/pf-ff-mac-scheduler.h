@@ -23,6 +23,9 @@
 #include <map>
 #include <vector>
 
+
+#include "simple-olla.h"
+
 namespace ns3
 {
 
@@ -289,7 +292,7 @@ class PfFfMacScheduler : public FfMacScheduler
      */
     uint8_t GetDlMcs(uint8_t cqi);
 
-    static constexpr std::size_t BLER_WINDOW_SIZE = 16; ///< Number of results in the BLER window.
+    static constexpr std::size_t BLER_WINDOW_SIZE = 128; ///< Number of results in the BLER window.
     std::array<uint8_t, BLER_WINDOW_SIZE> m_blerWindow{}; ///< Results: ACK is 0, NACK is 1.
     std::size_t m_blerNext{0};         ///< Next window entry to overwrite.
     bool m_simpleBlerAdaptation{false}; ///< Enable the single-UE experiment.
@@ -297,6 +300,9 @@ class PfFfMacScheduler : public FfMacScheduler
     uint32_t m_blerErrors{0};          ///< NACKs in the current window.
     double m_bler{0.0};               ///< BLER over the current full window.
     bool m_blerReady{false};          ///< Whether the window has filled.
+
+
+    HARQ_stats m_harqStats; ///< HARQ statistics for OLLA
 
     Ptr<LteAmc> m_amc; ///< AMC
 

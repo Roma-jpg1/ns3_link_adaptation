@@ -464,6 +464,17 @@ PfFfMacScheduler::UpdateSimpleBler(
             continue;
         }
 
+        if (status == DlInfoListElement_s::ACK)
+        {
+            m_harqStats.count_ACK();
+            NS_LOG_INFO("SIMPLE_BLER ACK received");
+        }
+        else
+        {
+            m_harqStats.count_NACK();
+            NS_LOG_INFO("SIMPLE_BLER NACK received");
+        }
+
         const uint8_t error = (status == DlInfoListElement_s::NACK);
 
         m_blerErrors -= m_blerWindow[m_blerNext];
@@ -472,38 +483,27 @@ PfFfMacScheduler::UpdateSimpleBler(
 
         m_blerNext = (m_blerNext + 1) % BLER_WINDOW_SIZE;
 
-        if (m_blerCount < BLER_WINDOW_SIZE)
-        {
+        if (m_blerCount < BLER_WINDOW_SIZE) {
             ++m_blerCount;
         }
 
-        if (m_blerCount == BLER_WINDOW_SIZE)
-        {
-            m_bler = static_cast<double>(m_blerErrors) / BLER_WINDOW_SIZE;
-            m_blerReady = true;
+        m_bler = static_cast<double>(m_blerErrors) / m_blerCount;
+        m_blerReady = m_blerCount == BLER_WINDOW_SIZE;
 
-            NS_LOG_INFO("SIMPLE_BLER samples=" << m_blerCount
-                                             << " errors=" << m_blerErrors
-                                             << " bler=" << m_bler);
         }
-    }
+        NS_LOG_INFO("SIMPLE_BLER samples=" << m_blerCount << " errors=" << m_blerErrors << " bler=" << m_bler);
+    
 }
 
-uint8_t
-PfFfMacScheduler::GetDlMcs(uint8_t cqi)
+uint8_t PfFfMacScheduler::GetDlMcs(uint8_t cqi)
 {
     NS_LOG_FUNCTION(this << unsigned(cqi));
 
-    if (!m_simpleBlerAdaptation || !m_blerReady || cqi == 0)
-    {
+    if (!m_simpleBlerAdaptation || cqi == 0){
         return m_amc->GetMcsFromCqi(cqi);
     }
 
-    constexpr double upThreshold = 0.07;
-    constexpr double downThreshold = 0.12;
-    constexpr double nMcsUp = 1.0;
-    constexpr double nMcsDown = 1.25;
-    return SelectMcs(m_amc, cqi, m_bler, upThreshold, downThreshold, nMcsUp, nMcsDown);
+    return SelectMcs(m_amc, cqi, m_harqStats.get_offset());
 }
 
 void

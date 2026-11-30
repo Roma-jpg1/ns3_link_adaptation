@@ -7,28 +7,31 @@
 
 #include "lte-amc.h"
 
+#include <cstdint>
+
 namespace ns3
 {
 
-/**
- * Select an MCS using CQI and measured BLER.
- *
- * @param amc AMC object.
- * @param cqi Reported CQI in the range 0 to 15.
- * @param bler Measured BLER in the range 0 to 1.
- * @param upThreshold BLER threshold for increasing MCS.
- * @param downThreshold BLER threshold for decreasing MCS.
- * @param nMcsUp Nonnegative number of steps upward.
- * @param nMcsDown Nonnegative number of steps downward.
- * @return Selected MCS, or -1 for CQI 0.
- */
-int SelectMcs(Ptr<LteAmc> amc,
-              int cqi,
-              double bler,
-              double upThreshold,
-              double downThreshold,
-              double nMcsUp,
-              double nMcsDown);
+int SelectMcs(Ptr<LteAmc> amc, int cqi, double offset);
+
+class HARQ_stats{
+    public:
+        void count_ACK();
+        void count_NACK();
+        std::uint64_t get_ACK_count();
+        std::uint64_t get_NACK_count();
+
+        double get_BLER();
+        double get_offset();
+
+    private:
+        std::uint64_t ACK_count = 0;
+        std::uint64_t NACK_count = 0;
+        double offset = 0.0;
+        double step_NACK = 0.1;
+        double target_BLER = 0.1;
+        double step_ACK = target_BLER * step_NACK / (1.0 - target_BLER);
+};
 
 } // namespace ns3
 
