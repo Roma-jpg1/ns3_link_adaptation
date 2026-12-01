@@ -16,8 +16,8 @@ int SelectMcs(Ptr<LteAmc> amc, int cqi, double offset);
 
 class HARQ_stats{
     public:
-        void count_ACK();
-        void count_NACK();
+        void count_ACK(std::uint8_t mcs);
+        void count_NACK(std::uint8_t mcs);
         std::uint64_t get_ACK_count();
         std::uint64_t get_NACK_count();
 

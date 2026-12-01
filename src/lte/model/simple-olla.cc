@@ -25,14 +25,18 @@ SelectMcs(ns3::Ptr<ns3::LteAmc> amc, int cqi, double offset)
     return amc->GetMcsFromCqi(amc->GetCqiFromSpectralEfficiency(corrected_eff));
 }
 
-void HARQ_stats::count_ACK(){
-    ACK_count++;
-    offset = std::clamp(offset - step_ACK, -3.0, 5.0);
-}
+void HARQ_stats::count_ACK(std::uint8_t mcs){
+    if (mcs<28){
+        offset = offset - step_ACK;
 
-void HARQ_stats::count_NACK(){
+    }
+    ACK_count++;}
+
+void HARQ_stats::count_NACK(std::uint8_t mcs){
+    if (mcs>0){
+        offset = offset + step_NACK;
+    }
     NACK_count++;
-    offset = std::clamp(offset + step_NACK, -3.0, 5.0);
 }
 
 std::uint64_t HARQ_stats::get_ACK_count(){

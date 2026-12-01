@@ -464,14 +464,16 @@ PfFfMacScheduler::UpdateSimpleBler(
             continue;
         }
 
+        const auto mcs = dci.m_mcs.at(0);
+
         if (status == DlInfoListElement_s::ACK)
         {
-            m_harqStats.count_ACK();
+            m_harqStats.count_ACK(mcs);
             NS_LOG_INFO("SIMPLE_BLER ACK received");
         }
         else
         {
-            m_harqStats.count_NACK();
+            m_harqStats.count_NACK(mcs);
             NS_LOG_INFO("SIMPLE_BLER NACK received");
         }
 
