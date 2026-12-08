@@ -58,5 +58,13 @@ double HARQ_stats::get_offset(){
     return offset;
 }
 
+void HARQ_stats::set_ACK_count(std::uint64_t v){
+    ACK_count = v;
+}
+
+void HARQ_stats::set_NACK_count(std::uint64_t v){
+    NACK_count = v;
+}
+
 
 } // namespace ns3

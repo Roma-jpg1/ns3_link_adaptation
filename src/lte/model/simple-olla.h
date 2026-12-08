@@ -18,9 +18,12 @@ class HARQ_stats{
     public:
         void count_ACK(std::uint8_t mcs);
         void count_NACK(std::uint8_t mcs);
+        void set_ACK_count(std::uint64_t v);
+        void set_NACK_count(std::uint64_t v);
+    
         std::uint64_t get_ACK_count();
         std::uint64_t get_NACK_count();
-
+        
         double get_BLER();
         double get_offset();
 

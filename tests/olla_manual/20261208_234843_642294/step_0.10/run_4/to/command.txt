@@ -1,0 +1,1 @@
+lena-simple --useBlerAdaptation=1 --distance=500 --simTime=15s --ns3::LteUePhy::DownlinkCqiPeriodicity=80ms --ns3::LteHelper::PathlossModel=ns3::LogDistancePropagationLossModel --ns3::LogDistancePropagationLossModel::Exponent=3 --ns3::LogDistancePropagationLossModel::ReferenceLoss=38.97 --RngSeed=1 --speed=-30 --RngRun=4

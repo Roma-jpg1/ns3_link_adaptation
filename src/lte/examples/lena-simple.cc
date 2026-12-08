@@ -25,6 +25,9 @@ main(int argc, char* argv[])
     double distance = 100.0;
     double speed = 20.0;
 
+    // Период обновления CQI для внутренней петли адаптации ILLA.
+    Config::SetDefault("ns3::LteUePhy::DownlinkCqiPeriodicity", TimeValue(MilliSeconds(80)));
+
     CommandLine cmd(__FILE__);
     cmd.AddValue("simTime", "Total duration of the simulation", simTime);
     cmd.AddValue("useCa", "Whether to use carrier aggregation.", useCa);

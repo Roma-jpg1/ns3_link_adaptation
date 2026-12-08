@@ -1,0 +1,190 @@
+step_NACK=0.01 | RngRun=1 | to | speed=-30 м/с | BLER=5.042017%
+step_NACK=0.01 | RngRun=1 | from | speed=30 м/с | BLER=10.231486%
+step_NACK=0.01 | RngRun=1 | static | speed=0 м/с | BLER=9.955022%
+step_NACK=0.01 | RngRun=[1] | mean=8.409508%
+step_NACK=0.02 | RngRun=1 | to | speed=-30 м/с | BLER=4.962306%
+step_NACK=0.02 | RngRun=1 | from | speed=30 м/с | BLER=10.143186%
+step_NACK=0.02 | RngRun=1 | static | speed=0 м/с | BLER=9.956018%
+step_NACK=0.02 | RngRun=[1] | mean=8.353836%
+step_NACK=0.05 | RngRun=1 | to | speed=-30 м/с | BLER=4.903177%
+step_NACK=0.05 | RngRun=1 | from | speed=30 м/с | BLER=10.006004%
+step_NACK=0.05 | RngRun=1 | static | speed=0 м/с | BLER=9.968006%
+step_NACK=0.05 | RngRun=[1] | mean=8.292396%
+step_NACK=0.10 | RngRun=1 | to | speed=-30 м/с | BLER=4.903177%
+step_NACK=0.10 | RngRun=1 | from | speed=30 м/с | BLER=10.044018%
+step_NACK=0.10 | RngRun=1 | static | speed=0 м/с | BLER=10.040000%
+step_NACK=0.10 | RngRun=[1] | mean=8.329065%
+step_NACK=0.20 | RngRun=1 | to | speed=-30 м/с | BLER=4.921786%
+step_NACK=0.20 | RngRun=1 | from | speed=30 м/с | BLER=9.978004%
+step_NACK=0.20 | RngRun=1 | static | speed=0 м/с | BLER=9.965017%
+step_NACK=0.20 | RngRun=[1] | mean=8.288269%
+step_NACK=0.30 | RngRun=1 | to | speed=-30 м/с | BLER=4.911779%
+step_NACK=0.30 | RngRun=1 | from | speed=30 м/с | BLER=10.033010%
+step_NACK=0.30 | RngRun=1 | static | speed=0 м/с | BLER=9.996002%
+step_NACK=0.30 | RngRun=[1] | mean=8.313597%
+step_NACK=0.40 | RngRun=1 | to | speed=-30 м/с | BLER=4.911779%
+step_NACK=0.40 | RngRun=1 | from | speed=30 м/с | BLER=10.030030%
+step_NACK=0.40 | RngRun=1 | static | speed=0 м/с | BLER=10.044018%
+step_NACK=0.40 | RngRun=[1] | mean=8.328609%
+step_NACK=0.50 | RngRun=1 | to | speed=-30 м/с | BLER=4.902709%
+step_NACK=0.50 | RngRun=1 | from | speed=30 м/с | BLER=10.022026%
+step_NACK=0.50 | RngRun=1 | static | speed=0 м/с | BLER=10.021002%
+step_NACK=0.50 | RngRun=[1] | mean=8.315246%
+step_NACK=0.60 | RngRun=1 | to | speed=-30 м/с | BLER=4.883166%
+step_NACK=0.60 | RngRun=1 | from | speed=30 м/с | BLER=9.955929%
+step_NACK=0.60 | RngRun=1 | static | speed=0 м/с | BLER=9.967010%
+step_NACK=0.60 | RngRun=[1] | mean=8.268702%
+step_NACK=0.70 | RngRun=1 | to | speed=-30 м/с | BLER=4.882235%
+step_NACK=0.70 | RngRun=1 | from | speed=30 м/с | BLER=9.981960%
+step_NACK=0.70 | RngRun=1 | static | speed=0 м/с | BLER=9.989001%
+step_NACK=0.70 | RngRun=[1] | mean=8.284399%
+step_NACK=0.80 | RngRun=1 | to | speed=-30 м/с | BLER=4.901774%
+step_NACK=0.80 | RngRun=1 | from | speed=30 м/с | BLER=9.994982%
+step_NACK=0.80 | RngRun=1 | static | speed=0 м/с | BLER=9.967010%
+step_NACK=0.80 | RngRun=[1] | mean=8.287922%
+step_NACK=0.90 | RngRun=1 | to | speed=-30 м/с | BLER=4.891771%
+step_NACK=0.90 | RngRun=1 | from | speed=30 м/с | BLER=9.976891%
+step_NACK=0.90 | RngRun=1 | static | speed=0 м/с | BLER=10.060000%
+step_NACK=0.90 | RngRun=[1] | mean=8.309554%
+step_NACK=1.00 | RngRun=1 | to | speed=-30 м/с | BLER=4.871770%
+step_NACK=1.00 | RngRun=1 | from | speed=30 м/с | BLER=10.045249%
+step_NACK=1.00 | RngRun=1 | static | speed=0 м/с | BLER=10.022004%
+step_NACK=1.00 | RngRun=[1] | mean=8.313008%
+step_NACK=1.10 | RngRun=1 | to | speed=-30 м/с | BLER=4.851778%
+step_NACK=1.10 | RngRun=1 | from | speed=30 м/с | BLER=10.046213%
+step_NACK=1.10 | RngRun=1 | static | speed=0 м/с | BLER=9.989001%
+step_NACK=1.10 | RngRun=[1] | mean=8.295664%
+step_NACK=1.20 | RngRun=1 | to | speed=-30 м/с | BLER=4.901774%
+step_NACK=1.20 | RngRun=1 | from | speed=30 м/с | BLER=10.017080%
+step_NACK=1.20 | RngRun=1 | static | speed=0 м/с | BLER=9.981996%
+step_NACK=1.20 | RngRun=[1] | mean=8.300283%
+step_NACK=1.30 | RngRun=1 | to | speed=-30 м/с | BLER=4.901774%
+step_NACK=1.30 | RngRun=1 | from | speed=30 м/с | BLER=10.024130%
+step_NACK=1.30 | RngRun=1 | static | speed=0 м/с | BLER=10.022004%
+step_NACK=1.30 | RngRun=[1] | mean=8.315969%
+step_NACK=1.40 | RngRun=1 | to | speed=-30 м/с | BLER=4.901774%
+step_NACK=1.40 | RngRun=1 | from | speed=30 м/с | BLER=10.051313%
+step_NACK=1.40 | RngRun=1 | static | speed=0 м/с | BLER=10.022004%
+step_NACK=1.40 | RngRun=[1] | mean=8.325030%
+step_NACK=1.50 | RngRun=1 | to | speed=-30 м/с | BLER=4.891771%
+step_NACK=1.50 | RngRun=1 | from | speed=30 м/с | BLER=10.039231%
+step_NACK=1.50 | RngRun=1 | static | speed=0 м/с | BLER=10.000000%
+step_NACK=1.50 | RngRun=[1] | mean=8.310334%
+step_NACK=1.60 | RngRun=1 | to | speed=-30 м/с | BLER=4.901774%
+step_NACK=1.60 | RngRun=1 | from | speed=30 м/с | BLER=10.041293%
+step_NACK=1.60 | RngRun=1 | static | speed=0 м/с | BLER=10.000000%
+step_NACK=1.60 | RngRun=[1] | mean=8.314356%
+step_NACK=1.70 | RngRun=1 | to | speed=-30 м/с | BLER=4.901774%
+step_NACK=1.70 | RngRun=1 | from | speed=30 м/с | BLER=10.033411%
+step_NACK=1.70 | RngRun=1 | static | speed=0 м/с | BLER=10.000000%
+step_NACK=1.70 | RngRun=[1] | mean=8.311728%
+step_NACK=1.80 | RngRun=1 | to | speed=-30 м/с | BLER=4.911779%
+step_NACK=1.80 | RngRun=1 | from | speed=30 м/с | BLER=10.043491%
+step_NACK=1.80 | RngRun=1 | static | speed=0 м/с | BLER=10.000000%
+step_NACK=1.80 | RngRun=[1] | mean=8.318423%
+step_NACK=1.90 | RngRun=1 | to | speed=-30 м/с | BLER=4.853166%
+step_NACK=1.90 | RngRun=1 | from | speed=30 м/с | BLER=9.989858%
+step_NACK=1.90 | RngRun=1 | static | speed=0 м/с | BLER=10.011001%
+step_NACK=1.90 | RngRun=[1] | mean=8.284675%
+step_NACK=2.00 | RngRun=1 | to | speed=-30 м/с | BLER=4.853166%
+step_NACK=2.00 | RngRun=1 | from | speed=30 м/с | BLER=9.959267%
+step_NACK=2.00 | RngRun=1 | static | speed=0 м/с | BLER=10.011001%
+step_NACK=2.00 | RngRun=[1] | mean=8.274478%
+step_NACK=2.10 | RngRun=1 | to | speed=-30 м/с | BLER=4.853166%
+step_NACK=2.10 | RngRun=1 | from | speed=30 м/с | BLER=10.050355%
+step_NACK=2.10 | RngRun=1 | static | speed=0 м/с | BLER=10.011001%
+step_NACK=2.10 | RngRun=[1] | mean=8.304840%
+step_NACK=2.20 | RngRun=1 | to | speed=-30 м/с | BLER=4.901774%
+step_NACK=2.20 | RngRun=1 | from | speed=30 м/с | BLER=10.021629%
+step_NACK=2.20 | RngRun=1 | static | speed=0 м/с | BLER=10.011001%
+step_NACK=2.20 | RngRun=[1] | mean=8.311468%
+step_NACK=2.30 | RngRun=1 | to | speed=-30 м/с | BLER=4.901774%
+step_NACK=2.30 | RngRun=1 | from | speed=30 м/с | BLER=9.940194%
+step_NACK=2.30 | RngRun=1 | static | speed=0 м/с | BLER=10.011001%
+step_NACK=2.30 | RngRun=[1] | mean=8.284323%
+step_NACK=2.40 | RngRun=1 | to | speed=-30 м/с | BLER=4.901774%
+step_NACK=2.40 | RngRun=1 | from | speed=30 м/с | BLER=9.997915%
+step_NACK=2.40 | RngRun=1 | static | speed=0 м/с | BLER=10.011001%
+step_NACK=2.40 | RngRun=[1] | mean=8.303563%
+step_NACK=2.50 | RngRun=1 | to | speed=-30 м/с | BLER=4.901774%
+step_NACK=2.50 | RngRun=1 | from | speed=30 м/с | BLER=9.997915%
+step_NACK=2.50 | RngRun=1 | static | speed=0 м/с | BLER=10.011001%
+step_NACK=2.50 | RngRun=[1] | mean=8.303563%
+step_NACK=2.60 | RngRun=1 | to | speed=-30 м/с | BLER=4.901774%
+step_NACK=2.60 | RngRun=1 | from | speed=30 м/с | BLER=10.058370%
+step_NACK=2.60 | RngRun=1 | static | speed=0 м/с | BLER=10.011001%
+step_NACK=2.60 | RngRun=[1] | mean=8.323715%
+step_NACK=2.70 | RngRun=1 | to | speed=-30 м/с | BLER=4.881770%
+step_NACK=2.70 | RngRun=1 | from | speed=30 м/с | BLER=10.047501%
+step_NACK=2.70 | RngRun=1 | static | speed=0 м/с | BLER=10.011001%
+step_NACK=2.70 | RngRun=[1] | mean=8.313424%
+step_NACK=2.80 | RngRun=1 | to | speed=-30 м/с | BLER=4.871770%
+step_NACK=2.80 | RngRun=1 | from | speed=30 м/с | BLER=10.001045%
+step_NACK=2.80 | RngRun=1 | static | speed=0 м/с | BLER=10.011001%
+step_NACK=2.80 | RngRun=[1] | mean=8.294606%
+step_NACK=2.90 | RngRun=1 | to | speed=-30 м/с | BLER=4.871770%
+step_NACK=2.90 | RngRun=1 | from | speed=30 м/с | BLER=10.001045%
+step_NACK=2.90 | RngRun=1 | static | speed=0 м/с | BLER=10.011001%
+step_NACK=2.90 | RngRun=[1] | mean=8.294606%
+step_NACK=3.00 | RngRun=1 | to | speed=-30 м/с | BLER=4.901774%
+step_NACK=3.00 | RngRun=1 | from | speed=30 м/с | BLER=10.001045%
+step_NACK=3.00 | RngRun=1 | static | speed=0 м/с | BLER=10.011001%
+step_NACK=3.00 | RngRun=[1] | mean=8.304607%
+step_NACK=0.03 | RngRun=1 | to | speed=-30 м/с | BLER=4.923194%
+step_NACK=0.03 | RngRun=1 | from | speed=30 м/с | BLER=10.044018%
+step_NACK=0.03 | RngRun=1 | static | speed=0 м/с | BLER=9.957013%
+step_NACK=0.03 | RngRun=[1] | mean=8.308075%
+step_NACK=0.04 | RngRun=1 | to | speed=-30 м/с | BLER=4.922725%
+step_NACK=0.04 | RngRun=1 | from | speed=30 м/с | BLER=10.033010%
+step_NACK=0.04 | RngRun=1 | static | speed=0 м/с | BLER=10.022004%
+step_NACK=0.04 | RngRun=[1] | mean=8.325913%
+step_NACK=0.06 | RngRun=1 | to | speed=-30 м/с | BLER=4.912716%
+step_NACK=0.06 | RngRun=1 | from | speed=30 м/с | BLER=10.011001%
+step_NACK=0.06 | RngRun=1 | static | speed=0 м/с | BLER=9.955022%
+step_NACK=0.06 | RngRun=[1] | mean=8.292913%
+step_NACK=0.07 | RngRun=1 | to | speed=-30 м/с | BLER=4.903177%
+step_NACK=0.07 | RngRun=1 | from | speed=30 м/с | BLER=9.978004%
+step_NACK=0.07 | RngRun=1 | static | speed=0 м/с | BLER=9.978004%
+step_NACK=0.07 | RngRun=[1] | mean=8.286395%
+step_NACK=0.08 | RngRun=1 | to | speed=-30 м/с | BLER=4.912716%
+step_NACK=0.08 | RngRun=1 | from | speed=30 м/с | BLER=9.978004%
+step_NACK=0.08 | RngRun=1 | static | speed=0 м/с | BLER=10.032006%
+step_NACK=0.08 | RngRun=[1] | mean=8.307576%
+step_NACK=0.09 | RngRun=1 | to | speed=-30 м/с | BLER=4.903177%
+step_NACK=0.09 | RngRun=1 | from | speed=30 м/с | BLER=10.033010%
+step_NACK=0.09 | RngRun=1 | static | speed=0 м/с | BLER=10.032006%
+step_NACK=0.09 | RngRun=[1] | mean=8.322731%
+step_NACK=0.11 | RngRun=1 | to | speed=-30 м/с | BLER=4.921786%
+step_NACK=0.11 | RngRun=1 | from | speed=30 м/с | BLER=10.033010%
+step_NACK=0.11 | RngRun=1 | static | speed=0 м/с | BLER=10.022004%
+step_NACK=0.11 | RngRun=[1] | mean=8.325600%
+step_NACK=0.01 | RngRun=2 | to | speed=-30 м/с | BLER=5.062566%
+step_NACK=0.01 | RngRun=2 | from | speed=30 м/с | BLER=10.209398%
+step_NACK=0.01 | RngRun=2 | static | speed=0 м/с | BLER=9.974016%
+step_NACK=0.01 | RngRun=3 | to | speed=-30 м/с | BLER=5.011933%
+step_NACK=0.01 | RngRun=3 | from | speed=30 м/с | BLER=10.209398%
+step_NACK=0.01 | RngRun=3 | static | speed=0 м/с | BLER=9.992998%
+step_NACK=0.01 | RngRun=4 | to | speed=-30 м/с | BLER=4.992840%
+step_NACK=0.01 | RngRun=4 | from | speed=30 м/с | BLER=10.209398%
+step_NACK=0.01 | RngRun=4 | static | speed=0 м/с | BLER=9.967010%
+step_NACK=0.01 | RngRun=[2, 3, 4] | mean=8.403284%
+step_NACK=0.02 | RngRun=2 | to | speed=-30 м/с | BLER=4.991887%
+step_NACK=0.02 | RngRun=2 | from | speed=30 м/с | BLER=10.095143%
+step_NACK=0.02 | RngRun=2 | static | speed=0 м/с | BLER=9.970000%
+step_NACK=0.02 | RngRun=3 | to | speed=-30 м/с | BLER=4.941805%
+step_NACK=0.02 | RngRun=3 | from | speed=30 м/с | BLER=10.132159%
+step_NACK=0.02 | RngRun=3 | static | speed=0 м/с | BLER=10.000000%
+step_NACK=0.02 | RngRun=4 | to | speed=-30 м/с | BLER=4.922725%
+step_NACK=0.02 | RngRun=4 | from | speed=30 м/с | BLER=10.062074%
+step_NACK=0.02 | RngRun=4 | static | speed=0 м/с | BLER=9.967010%
+step_NACK=0.02 | RngRun=[2, 3, 4] | mean=8.342534%
+step_NACK=0.10 | RngRun=2 | to | speed=-30 м/с | BLER=4.932265%
+step_NACK=0.10 | RngRun=2 | from | speed=30 м/с | BLER=10.022004%
+step_NACK=0.10 | RngRun=2 | static | speed=0 м/с | BLER=10.045023%
+step_NACK=0.10 | RngRun=3 | to | speed=-30 м/с | BLER=4.891771%
+step_NACK=0.10 | RngRun=3 | from | speed=30 м/с | BLER=10.044018%
+step_NACK=0.10 | RngRun=3 | static | speed=0 м/с | BLER=9.939006%
+step_NACK=0.10 | RngRun=4 | to | speed=-30 м/с | BLER=4.872700%
+step_NACK=0.10 | RngRun=4 | from | speed=30 м/с | BLER=10.027994%
+step_NACK=0.10 | RngRun=4 | static | speed=0 м/с | BLER=9.989001%
+step_NACK=0.10 | RngRun=[2, 3, 4] | mean=8.307087%

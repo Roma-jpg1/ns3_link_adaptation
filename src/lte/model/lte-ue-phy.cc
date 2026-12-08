@@ -546,7 +546,7 @@ LteUePhy::GenerateCqiRsrpRsrq(const SpectrumValue& sinr)
     if (m_dlConfigured && m_ulConfigured && (m_rnti > 0))
     {
         // check periodic wideband CQI
-        if (Simulator::Now() > m_p10CqiLast + m_p10CqiPeriodicity)
+        if (Simulator::Now() >= m_p10CqiLast + m_p10CqiPeriodicity)
         {
             NS_LOG_DEBUG("Reporting P10 CQI at : " << Simulator::Now().As(Time::MS)
                                                    << ". Last reported at : "
@@ -560,7 +560,7 @@ LteUePhy::GenerateCqiRsrpRsrq(const SpectrumValue& sinr)
             m_p10CqiLast = Simulator::Now();
         }
         // check aperiodic high-layer configured subband CQI
-        if (Simulator::Now() > m_a30CqiLast + m_a30CqiPeriodicity)
+        if (Simulator::Now() >= m_a30CqiLast + m_a30CqiPeriodicity)
         {
             NS_LOG_DEBUG("Reporting A30 CQI at : " << Simulator::Now().As(Time::MS)
                                                    << ". Last reported at : "
@@ -825,7 +825,7 @@ LteUePhy::CreateDlCqiFeedbackMessage(const SpectrumValue& sinr)
     Ptr<DlCqiLteControlMessage> msg = Create<DlCqiLteControlMessage>();
     CqiListElement_s dlcqi;
     std::vector<int> cqi;
-    if (Simulator::Now() > m_p10CqiLast + m_p10CqiPeriodicity)
+    if (Simulator::Now() >= m_p10CqiLast + m_p10CqiPeriodicity)
     {
         cqi = m_amc->CreateCqiFeedbacks(newSinr, m_dlBandwidth);
 
@@ -865,7 +865,7 @@ LteUePhy::CreateDlCqiFeedbackMessage(const SpectrumValue& sinr)
         dlcqi.m_wbPmi = 0; // not yet used
                            // dl.cqi.m_sbMeasResult others CQI report modes: not yet implemented
     }
-    else if (Simulator::Now() > m_a30CqiLast + m_a30CqiPeriodicity)
+    else if (Simulator::Now() >= m_a30CqiLast + m_a30CqiPeriodicity)
     {
         cqi = m_amc->CreateCqiFeedbacks(newSinr, GetRbgSize());
         auto nLayer = TransmissionModesLayers::TxMode2LayerNum(m_transmissionMode);
