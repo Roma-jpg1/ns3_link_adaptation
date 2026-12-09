@@ -26,6 +26,11 @@ class HARQ_stats{
         
         double get_BLER();
         double get_offset();
+        double get_step_NACK();
+        void set_step_NACK(double value);
+        double get_step_ACK();
+        double get_target_BLER();
+        void set_target_BLER(double value);
 
     private:
         std::uint64_t ACK_count = 0;

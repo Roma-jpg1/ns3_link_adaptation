@@ -66,5 +66,27 @@ void HARQ_stats::set_NACK_count(std::uint64_t v){
     NACK_count = v;
 }
 
+double HARQ_stats::get_step_NACK(){
+    return step_NACK;
+}
+
+void HARQ_stats::set_step_NACK(double step){
+    step_NACK = step;
+    step_ACK = target_BLER * step_NACK / (1.0 - target_BLER);
+}
+
+double HARQ_stats::get_step_ACK(){
+    return step_ACK;
+}
+
+double HARQ_stats::get_target_BLER(){
+    return target_BLER;
+}
+
+void HARQ_stats::set_target_BLER(double tbler){
+    target_BLER = tbler;
+    step_ACK = target_BLER * step_NACK / (1.0 - target_BLER);
+}
+
 
 } // namespace ns3
