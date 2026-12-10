@@ -89,7 +89,13 @@ PfFfMacScheduler::GetTypeId()
                           "The MCS of the UL grant, must be [0..15] (default 0)",
                           UintegerValue(0),
                           MakeUintegerAccessor(&PfFfMacScheduler::m_ulGrantMcs),
-                          MakeUintegerChecker<uint8_t>());
+                          MakeUintegerChecker<uint8_t>())
+
+            .AddAttribute("NollaAdaptation",
+                          "Enable NOLLA-based DL MCS selection for one UE and one layer.",
+                          BooleanValue(false),
+                          MakeBooleanAccessor(&PfFfMacScheduler::m_nollaAdaptation),
+                          MakeBooleanChecker());
     return tid;
 }
 
@@ -431,7 +437,7 @@ PfFfMacScheduler::UpdateSimpleBler(
 {
     NS_LOG_FUNCTION(this << feedback.size());
 
-    if (!m_simpleBlerAdaptation)
+    if (!m_simpleBlerAdaptation && !m_nollaAdaptation)
     {
         return;
     }
@@ -468,12 +474,12 @@ PfFfMacScheduler::UpdateSimpleBler(
 
         if (status == DlInfoListElement_s::ACK)
         {
-            m_harqStats.count_ACK(mcs);
+            m_harqStats.count_ACK(mcs, m_nollaAdaptation);
             NS_LOG_INFO("SIMPLE_BLER ACK received");
         }
         else
         {
-            m_harqStats.count_NACK(mcs);
+            m_harqStats.count_NACK(mcs, m_nollaAdaptation);
             NS_LOG_INFO("SIMPLE_BLER NACK received");
         }
 
@@ -501,7 +507,7 @@ uint8_t PfFfMacScheduler::GetDlMcs(uint8_t cqi)
 {
     NS_LOG_FUNCTION(this << unsigned(cqi));
 
-    if (!m_simpleBlerAdaptation || cqi == 0){
+    if (!m_simpleBlerAdaptation && !m_nollaAdaptation || cqi == 0){
         return m_amc->GetMcsFromCqi(cqi);
     }
 

@@ -296,6 +296,7 @@ class PfFfMacScheduler : public FfMacScheduler
     std::array<uint8_t, BLER_WINDOW_SIZE> m_blerWindow{}; ///< Results: ACK is 0, NACK is 1.
     std::size_t m_blerNext{0};         ///< Next window entry to overwrite.
     bool m_simpleBlerAdaptation{false}; ///< Enable the single-UE experiment.
+    bool m_nollaAdaptation{false};       ///< Enable the NOLLA experiment.
     uint32_t m_blerCount{0};           ///< Collected results, capped at the window size.
     uint32_t m_blerErrors{0};          ///< NACKs in the current window.
     double m_bler{0.0};               ///< BLER over the current full window.

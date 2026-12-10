@@ -16,13 +16,17 @@ int SelectMcs(Ptr<LteAmc> amc, int cqi, double offset);
 
 class HARQ_stats{
     public:
-        void count_ACK(std::uint8_t mcs);
-        void count_NACK(std::uint8_t mcs);
+        void count_ACK(std::uint8_t mcs, bool use_nolla = false);
+        void count_NACK(std::uint8_t mcs, bool use_nolla = false);
         void set_ACK_count(std::uint64_t v);
         void set_NACK_count(std::uint64_t v);
     
         std::uint64_t get_ACK_count();
         std::uint64_t get_NACK_count();
+        std::uint64_t get_ACK_streak();
+        std::uint64_t get_NACK_streak();
+        double get_NOLLA_offset();
+        void set_NOLLA_offset(double offset);
         
         double get_BLER();
         double get_offset();
@@ -39,6 +43,14 @@ class HARQ_stats{
         double step_NACK = 0.1;
         double target_BLER = 0.1;
         double step_ACK = target_BLER * step_NACK / (1.0 - target_BLER);
+
+        double NOLLA_offset = 0.0;
+        std::uint64_t ACK_streak = 0;
+        std::uint64_t NACK_streak = 0;
+        std::uint64_t ACK_STREAK_MAX = 4;
+        std::uint64_t NACK_STREAK_MAX = 4;
+        double alpha_up = 0.92;
+        double alpha_down = 0.77;
 };
 
 } // namespace ns3

@@ -9,8 +9,7 @@
 namespace ns3
 {
 
-int
-SelectMcs(ns3::Ptr<ns3::LteAmc> amc, int cqi, double offset)
+int SelectMcs(ns3::Ptr<ns3::LteAmc> amc, int cqi, double offset)
 {
     if (cqi == 0)
     {
@@ -25,18 +24,44 @@ SelectMcs(ns3::Ptr<ns3::LteAmc> amc, int cqi, double offset)
     return amc->GetMcsFromCqi(amc->GetCqiFromSpectralEfficiency(corrected_eff));
 }
 
-void HARQ_stats::count_ACK(std::uint8_t mcs){
+
+
+    
+
+
+void HARQ_stats::count_ACK(std::uint8_t mcs, bool use_nolla){
+
+    ACK_count++;
+    double step = step_ACK;
+
+    if (use_nolla){
+        ACK_streak = std::min(ACK_streak + 1, ACK_STREAK_MAX);
+        NACK_streak = 0;
+        step *= std::pow(alpha_up, ACK_streak);   
+    }
+
+
     if (mcs<28){
-        offset = offset - step_ACK;
+        offset = offset - step;
+    }
+
 
     }
-    ACK_count++;}
 
-void HARQ_stats::count_NACK(std::uint8_t mcs){
-    if (mcs>0){
-        offset = offset + step_NACK;
-    }
+void HARQ_stats::count_NACK(std::uint8_t mcs, bool use_nolla){
+
     NACK_count++;
+    double step = step_NACK;
+
+    if (use_nolla){
+        NACK_streak = std::min(NACK_streak + 1, NACK_STREAK_MAX);
+        ACK_streak = 0;
+        step *= std::pow(alpha_down, NACK_streak);   
+    }
+    if (mcs>0){
+        offset = offset + step;
+    }
+  
 }
 
 std::uint64_t HARQ_stats::get_ACK_count(){
@@ -45,6 +70,19 @@ std::uint64_t HARQ_stats::get_ACK_count(){
 
 std::uint64_t HARQ_stats::get_NACK_count(){
     return NACK_count;
+}
+
+
+std::uint64_t HARQ_stats::get_ACK_streak(){
+    return ACK_streak;
+}
+
+std::uint64_t HARQ_stats::get_NACK_streak(){
+    return NACK_streak;
+}
+
+double HARQ_stats::get_NOLLA_offset(){
+    return NOLLA_offset;
 }
 
 double HARQ_stats::get_BLER(){
@@ -89,4 +127,9 @@ void HARQ_stats::set_target_BLER(double tbler){
 }
 
 
-} // namespace ns3
+void HARQ_stats::set_NOLLA_offset(double offset){
+    NOLLA_offset = offset;
+
+}   
+
+}// namespace ns3
