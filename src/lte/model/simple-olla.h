@@ -16,8 +16,8 @@ int SelectMcs(Ptr<LteAmc> amc, int cqi, double offset);
 
 class HARQ_stats{
     public:
-        void count_ACK(std::uint8_t mcs, bool use_nolla = false);
-        void count_NACK(std::uint8_t mcs, bool use_nolla = false);
+        void count_ACK(std::uint8_t mcs, int mode);
+        void count_NACK(std::uint8_t mcs, int mode);
         void set_ACK_count(std::uint64_t v);
         void set_NACK_count(std::uint64_t v);
     
@@ -36,21 +36,36 @@ class HARQ_stats{
         double get_target_BLER();
         void set_target_BLER(double value);
 
+        int get_Nokia_mcs();
+        void set_Nokia_base_mcs(int mcs);
+
     private:
-        std::uint64_t ACK_count = 0;
+        std::uint64_t ACK_count = 0;//SOLLA
         std::uint64_t NACK_count = 0;
         double offset = 0.0;
         double step_NACK = 0.1;
         double target_BLER = 0.1;
         double step_ACK = target_BLER * step_NACK / (1.0 - target_BLER);
 
-        double NOLLA_offset = 0.0;
+
+
+        double NOLLA_offset = 0.0; //NOLLA
         std::uint64_t ACK_streak = 0;
         std::uint64_t NACK_streak = 0;
         std::uint64_t ACK_STREAK_MAX = 4;
         std::uint64_t NACK_STREAK_MAX = 4;
         double alpha_up = 0.92;
         double alpha_down = 0.77;
+
+
+       int Nokia_step_ACK = 2;
+       int Nokia_step_NACK = 18;
+       int Nokia_C_min = -50;
+       int Nokia_C_max = 50;
+       
+       int Nokia_base_mcs = -1;
+       int Nokia_mcs_offset = 0;
+       int Nokia_C = 0;
 };
 
 } // namespace ns3

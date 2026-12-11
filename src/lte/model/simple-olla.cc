@@ -29,15 +29,35 @@ int SelectMcs(ns3::Ptr<ns3::LteAmc> amc, int cqi, double offset)
     
 
 
-void HARQ_stats::count_ACK(std::uint8_t mcs, bool use_nolla){
+void HARQ_stats::count_ACK(std::uint8_t mcs, int mode){
 
     ACK_count++;
     double step = step_ACK;
 
-    if (use_nolla){
+    if (mode == 1){
         ACK_streak = std::min(ACK_streak + 1, ACK_STREAK_MAX);
         NACK_streak = 0;
         step *= std::pow(alpha_up, ACK_streak);   
+    } 
+
+    if (mode == 2){
+
+        
+        if (Nokia_base_mcs < 0){
+            return;
+        }
+
+        Nokia_C += Nokia_step_ACK;
+
+        if (Nokia_C >= Nokia_C_max){
+            int current_mcs = get_Nokia_mcs();
+            if (current_mcs < 28){
+                Nokia_mcs_offset = current_mcs + 1 - Nokia_base_mcs;
+            }
+            Nokia_C = 0;
+        }
+
+        return;
     }
 
 
@@ -48,16 +68,37 @@ void HARQ_stats::count_ACK(std::uint8_t mcs, bool use_nolla){
 
     }
 
-void HARQ_stats::count_NACK(std::uint8_t mcs, bool use_nolla){
+void HARQ_stats::count_NACK(std::uint8_t mcs, int mode){
 
     NACK_count++;
     double step = step_NACK;
 
-    if (use_nolla){
+    if (mode == 1){
         NACK_streak = std::min(NACK_streak + 1, NACK_STREAK_MAX);
         ACK_streak = 0;
         step *= std::pow(alpha_down, NACK_streak);   
+    } 
+
+    if (mode ==2){
+        if (Nokia_base_mcs < 0){
+            return;
+        }
+
+        Nokia_C -= Nokia_step_NACK;
+
+        if (Nokia_C <= Nokia_C_min){
+            int current_mcs = get_Nokia_mcs();
+            if (current_mcs > 0){
+                Nokia_mcs_offset = current_mcs - 1 - Nokia_base_mcs;
+            }
+            Nokia_C = 0;
+        }
+
+        return;
+
+
     }
+
     if (mcs>0){
         offset = offset + step;
     }
@@ -131,5 +172,22 @@ void HARQ_stats::set_NOLLA_offset(double offset){
     NOLLA_offset = offset;
 
 }   
+
+
+int HARQ_stats::get_Nokia_mcs(){
+    if (Nokia_base_mcs < 0){
+        return -1;
+    }
+    return std::clamp(Nokia_base_mcs + Nokia_mcs_offset, 0, 28);
+}
+
+void HARQ_stats::set_Nokia_base_mcs(int mcs){
+    Nokia_base_mcs = mcs;
+    Nokia_C = 0;
+    if (mcs < 0){
+        Nokia_mcs_offset = 0;
+    }
+}
+
 
 }// namespace ns3
