@@ -91,6 +91,9 @@ class PfFfMacScheduler : public FfMacScheduler
      */
     void TransmissionModeConfigurationUpdate(uint16_t rnti, uint8_t txMode);
 
+    // Запуск Fast OLLA после установления RRC-соединения UE
+    void StartFastOlla(uint16_t rnti);
+
   private:
     //
     // Implementation of the CSCHED API primitives
@@ -287,25 +290,26 @@ class PfFfMacScheduler : public FfMacScheduler
     /**
      * Select a downlink MCS using CQI and the current full BLER window.
      *
+     * @param rnti UE identifier.
      * @param cqi Reported CQI.
      * @return Selected MCS, preserving the existing fallback for CQI 0.
      */
-    uint8_t GetDlMcs(uint8_t cqi);
+    uint8_t GetDlMcs(uint16_t rnti, uint8_t cqi);
 
     static constexpr std::size_t BLER_WINDOW_SIZE = 128; ///< Number of results in the BLER window.
     std::array<uint8_t, BLER_WINDOW_SIZE> m_blerWindow{}; ///< Results: ACK is 0, NACK is 1.
     std::size_t m_blerNext{0};         ///< Next window entry to overwrite.
-    bool m_simpleBlerAdaptation{false}; ///< Enable the single-UE experiment.
+    bool m_simpleBlerAdaptation{false}; ///< Enable the OLLA experiment.
     bool m_nollaAdaptation{false};       ///< Enable the NOLLA experiment.
     bool m_nokiaAdaptation{false};       ///< Enable the Nokia experiment.
-    bool m_nokiaCqiPending{false};      ///< A new DL CQI report is pending for Nokia.
+    std::map<uint16_t, bool> m_nokiaCqiPending;      ///< A new DL CQI report is pending for Nokia.
     uint32_t m_blerCount{0};           ///< Collected results, capped at the window size.
     uint32_t m_blerErrors{0};          ///< NACKs in the current window.
     double m_bler{0.0};               ///< BLER over the current full window.
     bool m_blerReady{false};          ///< Whether the window has filled.
 
 
-    HARQ_stats m_harqStats; ///< HARQ statistics for OLLA
+    std::map<uint16_t, HARQ_stats> m_harqStats; ///< Состояние OLLA каждого UE
 
     Ptr<LteAmc> m_amc; ///< AMC
 

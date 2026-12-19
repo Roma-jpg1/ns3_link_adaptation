@@ -6,6 +6,7 @@
 #define SIMPLE_OLLA_H
 
 #include "lte-amc.h"
+#include "ns3/nstime.h"
 
 #include <cstdint>
 
@@ -16,6 +17,7 @@ int SelectMcs(Ptr<LteAmc> amc, int cqi, double offset);
 
 class HARQ_stats{
     public:
+        void start_fast_olla();
         void count_ACK(std::uint8_t mcs, int mode);
         void count_NACK(std::uint8_t mcs, int mode);
         void set_ACK_count(std::uint64_t v);
@@ -30,6 +32,7 @@ class HARQ_stats{
         
         double get_BLER();
         double get_offset();
+        double get_A_dB();
         double get_step_NACK();
         void set_step_NACK(double value);
         double get_step_ACK();
@@ -66,8 +69,12 @@ class HARQ_stats{
        int Nokia_base_mcs = -1;
        int Nokia_mcs_offset = 0;
        int Nokia_C = 0;
-};
 
+       double A_dB = -10.0;
+       double A_up_dB = 0.1;
+       double A_down_dB = 0.9;
+       Time connectedAt;
+    };
 } // namespace ns3
 
 #endif // SIMPLE_OLLA_H

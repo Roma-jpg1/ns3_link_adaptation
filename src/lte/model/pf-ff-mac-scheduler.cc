@@ -54,6 +54,8 @@ PfFfMacScheduler::DoDispose()
     m_dlHarqProcessesTimer.clear();
     m_dlHarqProcessesRlcPduListBuffer.clear();
     m_dlInfoListBuffered.clear();
+    m_harqStats.clear();
+    m_nokiaCqiPending.clear();
     m_ulHarqCurrentProcessId.clear();
     m_ulHarqProcessesStatus.clear();
     m_ulHarqProcessesDciBuffer.clear();
@@ -71,7 +73,7 @@ PfFfMacScheduler::GetTypeId()
             .SetGroupName("Lte")
             .AddConstructor<PfFfMacScheduler>()
             .AddAttribute("SimpleBlerAdaptation",
-                          "Enable threshold-based DL MCS selection for one UE and one layer.",
+                          "Enable threshold-based DL MCS selection for one layer per UE.",
                           BooleanValue(false),
                           MakeBooleanAccessor(&PfFfMacScheduler::m_simpleBlerAdaptation),
                           MakeBooleanChecker())
@@ -92,12 +94,12 @@ PfFfMacScheduler::GetTypeId()
                           MakeUintegerChecker<uint8_t>())
 
             .AddAttribute("NollaAdaptation",
-                          "Enable NOLLA-based DL MCS selection for one UE and one layer.",
+                          "Enable NOLLA-based DL MCS selection for one layer per UE.",
                           BooleanValue(false),
                           MakeBooleanAccessor(&PfFfMacScheduler::m_nollaAdaptation),
                           MakeBooleanChecker())
             .AddAttribute("NokiaAdaptation",
-                          "Enable Nokia-based DL MCS selection for one UE and one layer.",
+                          "Enable Nokia-based DL MCS selection for one layer per UE.",
                           BooleanValue(false),
                           MakeBooleanAccessor(&PfFfMacScheduler::m_nokiaAdaptation),
                           MakeBooleanChecker());
@@ -151,6 +153,13 @@ PfFfMacScheduler::DoCschedCellConfigReq(
     FfMacCschedSapUser::CschedUeConfigCnfParameters cnf;
     cnf.m_result = SUCCESS;
     m_cschedSapUser->CschedUeConfigCnf(cnf);
+}
+
+void
+PfFfMacScheduler::StartFastOlla(uint16_t rnti)
+{
+    m_harqStats[rnti].start_fast_olla();
+    NS_LOG_INFO("FAST_OLLA_START rnti=" << rnti << " time=" << Simulator::Now().GetSeconds());
 }
 
 void
@@ -253,10 +262,8 @@ PfFfMacScheduler::DoCschedUeReleaseReq(
     NS_LOG_FUNCTION(this);
 
     m_uesTxMode.erase(params.m_rnti);
-    if (m_nokiaAdaptation){
-        m_harqStats.set_Nokia_base_mcs(-1);
-        m_nokiaCqiPending = false;
-    }
+    m_harqStats.erase(params.m_rnti);
+    m_nokiaCqiPending.erase(params.m_rnti);
     m_dlHarqCurrentProcessId.erase(params.m_rnti);
     m_dlHarqProcessesStatus.erase(params.m_rnti);
     m_dlHarqProcessesTimer.erase(params.m_rnti);
@@ -453,8 +460,6 @@ PfFfMacScheduler::UpdateSimpleBler(
 
     NS_ABORT_MSG_IF(!m_harqOn,
                     "The simple BLER experiment requires HARQ feedback");
-    NS_ABORT_MSG_IF(m_uesTxMode.size() > 1,
-                    "The simple BLER experiment supports one UE");
 
     for (const auto& item : feedback)
     {
@@ -494,12 +499,12 @@ PfFfMacScheduler::UpdateSimpleBler(
 
         if (status == DlInfoListElement_s::ACK)
         {
-            m_harqStats.count_ACK(mcs, mode);
+            m_harqStats[item.m_rnti].count_ACK(mcs, mode);
             NS_LOG_INFO("SIMPLE_BLER ACK received");
         }
         else
         {
-            m_harqStats.count_NACK(mcs, mode);
+            m_harqStats[item.m_rnti].count_NACK(mcs, mode);
             NS_LOG_INFO("SIMPLE_BLER NACK received");
         }
 
@@ -523,12 +528,12 @@ PfFfMacScheduler::UpdateSimpleBler(
     
 }
 
-uint8_t PfFfMacScheduler::GetDlMcs(uint8_t cqi)
+uint8_t PfFfMacScheduler::GetDlMcs(uint16_t rnti, uint8_t cqi)
 {
-    NS_LOG_FUNCTION(this << unsigned(cqi));
+    NS_LOG_FUNCTION(this << rnti << unsigned(cqi));
 
     if (m_nokiaAdaptation){
-        int mcs = m_harqStats.get_Nokia_mcs();
+        int mcs = m_harqStats[rnti].get_Nokia_mcs();
         if (mcs >= 0 && cqi > 0){
             return mcs;
         }
@@ -539,7 +544,7 @@ uint8_t PfFfMacScheduler::GetDlMcs(uint8_t cqi)
         return m_amc->GetMcsFromCqi(cqi);
     }
 
-    return SelectMcs(m_amc, cqi, m_harqStats.get_offset());
+    return SelectMcs(m_amc, cqi, m_harqStats[rnti].get_offset());
 }
 
 void
@@ -1069,7 +1074,7 @@ PfFfMacScheduler::DoSchedDlTriggerReq(
                         {
                             if (sbCqi.size() > k)
                             {
-                                mcs = GetDlMcs(sbCqi.at(k));
+                                mcs = GetDlMcs((*it).first, sbCqi.at(k));
                             }
                             else
                             {
@@ -1210,15 +1215,15 @@ PfFfMacScheduler::DoSchedDlTriggerReq(
             NS_LOG_INFO(this << " Layer " << (uint16_t)j << " CQI selected "
                              << (uint16_t)worstCqi.at(j));
         }
-        if (m_nokiaAdaptation && m_nokiaCqiPending &&
+        if (m_nokiaAdaptation && m_nokiaCqiPending[newEl.m_rnti] &&
             itCqi != m_a30CqiRxed.end() && worstCqi.at(0) > 0){
-            m_harqStats.set_Nokia_base_mcs(m_amc->GetMcsFromCqi(worstCqi.at(0)));
-            m_nokiaCqiPending = false;
+            m_harqStats[newEl.m_rnti].set_Nokia_base_mcs(m_amc->GetMcsFromCqi(worstCqi.at(0)));
+            m_nokiaCqiPending[newEl.m_rnti] = false;
         }
         uint32_t bytesTxed = 0;
         for (uint8_t j = 0; j < nLayer; j++)
         {
-            const uint8_t selectedMcs = GetDlMcs(worstCqi.at(j));
+            const uint8_t selectedMcs = GetDlMcs(newEl.m_rnti, worstCqi.at(j));
             newDci.m_mcs.push_back(selectedMcs);
             if (m_simpleBlerAdaptation)
             {
@@ -1411,7 +1416,7 @@ PfFfMacScheduler::DoSchedDlCqiInfoReq(
             }
             if (m_nokiaAdaptation && m_uesTxMode.find(rnti) != m_uesTxMode.end())
             {
-                m_nokiaCqiPending = true;
+                m_nokiaCqiPending[rnti] = true;
             }
         }
         else
