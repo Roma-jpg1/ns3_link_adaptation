@@ -18,6 +18,7 @@
 #include "ns3/log.h"
 #include "ns3/math.h"
 #include "ns3/spectrum-value.h"
+#include "ns3/spectrum-model.h"
 
 #include <vector>
 
@@ -536,6 +537,78 @@ LteAmc::GetSpectralEfficiencyFromCqi(int cqi)
     NS_ASSERT_MSG(cqi >= 0 && cqi <= 15, "CQI must be in [0..15] = " << cqi);
     NS_LOG_LOGIC("Spectral efficiency = " << SpectralEfficiencyForCqi[cqi]);
     return SpectralEfficiencyForCqi[cqi];
+}
+
+static SpectrumValue FlatSinr(double sinr_dB, int nprb){
+    Bands bands;
+    for (int i = 0; i < nprb; i++){
+        bands.push_back({double(i), double(i) + 0.5, double(i) + 1.0});
+    }
+    SpectrumValue sinr(Create<SpectrumModel>(bands));
+    sinr = std::pow(10.0, sinr_dB / 10.0);
+    return sinr;
+}
+
+double LteAmc::GetSinrFromCqi(int cqi, int nprb){
+    NS_ASSERT(cqi > 0 && cqi <= 15);
+    NS_ASSERT(nprb > 0 && nprb <= 110);
+    auto key = std::make_tuple(cqi, nprb, int(m_amcModel), m_ber);
+    auto it = m_sinrForCqi.find(key);
+    if (it != m_sinrForCqi.end()){
+        return it->second;
+    }
+
+    double bounds[2];
+    int N = cqi < 15 ? 2 : 1;
+    for (int i = 0; i < N; i++){
+        double low = -40.0;
+        double high = 60.0;
+        for (int j = 0; j < 40; j++){
+            double mid = (low + high) / 2.0;
+            auto sinr = FlatSinr(mid, nprb);
+            if (CreateCqiFeedbacks(sinr, nprb).at(0) >= cqi + i){
+                high = mid;
+            }
+            else{
+                low = mid;
+            }
+        }
+        bounds[i] = high;
+    }
+
+    double sinr_dB = N == 2 ? (bounds[0] + bounds[1]) / 2.0 : bounds[0];
+    m_sinrForCqi[key] = sinr_dB;
+    return sinr_dB;
+}
+
+int LteAmc::GetMcsFromSinr(double sinr_dB, int nprb){
+    NS_ASSERT(nprb > 0 && nprb <= 110);
+    if (m_amcModel == PiroEW2010){
+        double sinr = std::pow(10.0, sinr_dB / 10.0);
+        double s = std::log2(1.0 + sinr / (-std::log(5.0 * m_ber) / 1.5));
+        int mcs = 0;
+        while (mcs < 27 && SpectralEfficiencyForMcs[mcs + 1] <= s){
+            mcs++;
+        }
+        return mcs;
+    }
+
+    auto sinr = FlatSinr(sinr_dB, nprb);
+    std::vector<int> rbMap;
+    for (int i = 0; i < nprb; i++){
+        rbMap.push_back(i);
+    }
+    HarqProcessInfoList_t harqInfoList;
+    int mcs = 0;
+    for (int i = 0; i <= 27; i++){
+        auto stats = LteMiErrorModel::GetTbDecodificationStats(
+            sinr, rbMap, GetDlTbSizeFromMcs(i, nprb) / 8, i, harqInfoList);
+        if (stats.tbler > 0.1){
+            break;
+        }
+        mcs = i;
+    }
+    return mcs;
 }
 
 std::vector<int>

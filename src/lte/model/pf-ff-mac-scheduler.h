@@ -294,12 +294,13 @@ class PfFfMacScheduler : public FfMacScheduler
      * @param cqi Reported CQI.
      * @return Selected MCS, preserving the existing fallback for CQI 0.
      */
-    uint8_t GetDlMcs(uint16_t rnti, uint8_t cqi);
+    uint8_t GetDlMcs(uint16_t rnti, uint8_t cqi, int nprb);
 
     static constexpr std::size_t BLER_WINDOW_SIZE = 128; ///< Number of results in the BLER window.
     std::array<uint8_t, BLER_WINDOW_SIZE> m_blerWindow{}; ///< Results: ACK is 0, NACK is 1.
     std::size_t m_blerNext{0};         ///< Next window entry to overwrite.
     bool m_simpleBlerAdaptation{false}; ///< Enable the OLLA experiment.
+    bool m_fastOllaAdaptation{false};
     bool m_nollaAdaptation{false};       ///< Enable the NOLLA experiment.
     bool m_nokiaAdaptation{false};       ///< Enable the Nokia experiment.
     std::map<uint16_t, bool> m_nokiaCqiPending;      ///< A new DL CQI report is pending for Nokia.

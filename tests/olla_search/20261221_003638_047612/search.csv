@@ -1,0 +1,6 @@
+algorithm,parameter,value,runs,mean_bler
+OLLA,step_NACK,0.1,1,0.098179100
+OLLA,step_NACK,0.1,2,0.100187072
+NOLLA,step_NACK,0.1,1,0.137129265
+NOLLA,step_NACK,0.1,2,0.131728165
+Nokia,Nokia_C_max,10,1,0.153520906

@@ -1,0 +1,4 @@
+OLLA: step_NACK = 0.01, BLER = 8.403284% — вне допуска
+NOLLA: step_NACK = 0.07, BLER = 10.885766% — вне допуска
+Nokia: Nokia_C_max = 21, BLER = 10.040832%
+Fast_OLLA: A_coef_target = 2.64, BLER = 9.998084%

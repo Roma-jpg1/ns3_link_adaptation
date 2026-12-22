@@ -15,6 +15,8 @@
 #include "ns3/ptr.h"
 
 #include <vector>
+#include <map>
+#include <tuple>
 
 namespace ns3
 {
@@ -63,6 +65,8 @@ class LteAmc : public Object
      * @return the MCS value
      */
     int GetMcsFromCqi(int cqi);
+    double GetSinrFromCqi(int cqi, int nprb);
+    int GetMcsFromSinr(double sinr_dB, int nprb);
 
     /**
      * @brief Get the Transport Block Size for a selected MCS and number of PRB (table 7.1.7.2.1-1
@@ -121,6 +125,7 @@ class LteAmc : public Object
      * AMC model used to assign CQI.
      */
     AmcModel m_amcModel;
+    std::map<std::tuple<int, int, int, double>, double> m_sinrForCqi;
 };
 
 } // namespace ns3

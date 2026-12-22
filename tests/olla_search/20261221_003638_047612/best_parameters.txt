@@ -1,0 +1,2 @@
+OLLA: step_NACK = 0.1, BLER = 10.018707%
+NOLLA: step_NACK = 0.1, BLER = 13.172817% — вне допуска

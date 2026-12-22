@@ -16,13 +16,21 @@
 
 using namespace ns3;
 
+void
+OnConnectionEstablished(Ptr<PfFfMacScheduler> scheduler,
+                        uint64_t imsi, uint16_t cellId, uint16_t rnti)
+{
+    scheduler->StartFastOlla(rnti);
+}
+
 int
 main(int argc, char* argv[])
 {
-    Time simTime = MilliSeconds(1050);
+    Time simTime = Seconds(20);
     bool useCa = false;
     bool useBlerAdaptation = false;
-    double distance = 100.0;
+    bool useFastOlla = false;
+    double distance = 500.0;
     double speed = 20.0;
 
     // Период обновления CQI для внутренней петли адаптации ILLA.
@@ -33,6 +41,7 @@ main(int argc, char* argv[])
     cmd.AddValue("useCa", "Whether to use carrier aggregation.", useCa);
     cmd.AddValue("useBlerAdaptation", "Enable simple single-UE BLER-based MCS selection.",
                  useBlerAdaptation);
+    cmd.AddValue("useFastOlla", "Enable Fast OLLA.", useFastOlla);
     cmd.AddValue("distance", "Distance between the eNB and UE in meters.", distance);
     cmd.AddValue("speed", "UE speed along the X axis in meters per second.", speed);
     cmd.Parse(argc, argv);
@@ -54,7 +63,7 @@ main(int argc, char* argv[])
     cmd.Parse(argc, argv);
 
     NS_ABORT_MSG_IF(distance < 0, "distance must be nonnegative");
-    NS_ABORT_MSG_IF(useBlerAdaptation && useCa,
+    NS_ABORT_MSG_IF((useBlerAdaptation || useFastOlla) && useCa,
                     "The simple BLER experiment uses one component carrier");
 
     if (useCa)
@@ -68,6 +77,7 @@ main(int argc, char* argv[])
     Ptr<LteHelper> lteHelper = CreateObject<LteHelper>();
     lteHelper->SetSchedulerType("ns3::PfFfMacScheduler");
     lteHelper->SetSchedulerAttribute("SimpleBlerAdaptation", BooleanValue(useBlerAdaptation));
+    lteHelper->SetSchedulerAttribute("FastOllaAdaptation", BooleanValue(useFastOlla));
 
     // Uncomment to enable logging
     //  lteHelper->EnableLogComponents ();
@@ -94,9 +104,31 @@ main(int argc, char* argv[])
     Ptr<ConstantVelocityMobilityModel> ueMobility =
         ueNodes.Get(0)->GetObject<ConstantVelocityMobilityModel>();
 
+
     ueMobility->SetPosition(Vector(distance, 0, 0));
-    ueMobility->SetVelocity(Vector(speed, 0, 0));
-    
+    // ueMobility->SetVelocity(Vector(speed, 0, 0));
+    ueMobility->SetVelocity(Vector(0, 0, 0));
+
+    Simulator::Schedule(Seconds(5), [ueMobility](){
+        ueMobility->SetVelocity(Vector(30,0,0));
+    });
+
+    Simulator::Schedule(Seconds(10), [ueMobility](){
+        ueMobility->SetVelocity(Vector(0,0,0));
+    });
+
+    auto extraLoss = CreateObject<MatrixPropagationLossModel>();
+    extraLoss->SetDefaultLoss(0.0);
+
+    auto enbMobility = enbNodes.Get(0)->GetObject<MobilityModel>();
+    Simulator::Schedule(Seconds(10), [extraLoss, enbMobility, ueMobility](){
+        extraLoss->SetLoss(enbMobility, ueMobility, 6.0);
+    });
+
+    Simulator::Schedule(Seconds(15), [extraLoss, enbMobility, ueMobility](){
+        extraLoss->SetLoss(enbMobility, ueMobility, 0.0);
+    });
+
     // Create Devices and install them in the Nodes (eNB and UE)
     NetDeviceContainer enbDevs;
     NetDeviceContainer ueDevs;
@@ -105,6 +137,16 @@ main(int argc, char* argv[])
 
     enbDevs = lteHelper->InstallEnbDevice(enbNodes);
     ueDevs = lteHelper->InstallUeDevice(ueNodes);
+
+    lteHelper->GetDownlinkSpectrumChannel()->AddPropagationLossModel(extraLoss);
+    if (useFastOlla){
+        auto enb = DynamicCast<LteEnbNetDevice>(enbDevs.Get(0));
+        auto carrier = DynamicCast<ComponentCarrierEnb>(enb->GetCcMap().at(0));
+        auto scheduler = DynamicCast<PfFfMacScheduler>(carrier->GetFfMacScheduler());
+        enb->GetRrc()->TraceConnectWithoutContext(
+            "ConnectionEstablished", MakeBoundCallback(&OnConnectionEstablished, scheduler));
+    }
+
 
     // Attach a UE to a eNB
     lteHelper->Attach(ueDevs, enbDevs.Get(0));

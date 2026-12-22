@@ -18,6 +18,7 @@ int SelectMcs(Ptr<LteAmc> amc, int cqi, double offset);
 class HARQ_stats{
     public:
         void start_fast_olla();
+        bool is_fast_started();
         void count_ACK(std::uint8_t mcs, int mode);
         void count_NACK(std::uint8_t mcs, int mode);
         void set_ACK_count(std::uint64_t v);
@@ -51,7 +52,6 @@ class HARQ_stats{
         double step_ACK = target_BLER * step_NACK / (1.0 - target_BLER);
 
 
-
         double NOLLA_offset = 0.0; //NOLLA
         std::uint64_t ACK_streak = 0;
         std::uint64_t NACK_streak = 0;
@@ -74,6 +74,7 @@ class HARQ_stats{
        double A_up_dB = 0.1;
        double A_down_dB = 0.9;
        Time connectedAt;
+       bool fast_started = false;
     };
 } // namespace ns3
 

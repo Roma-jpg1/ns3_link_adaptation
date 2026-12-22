@@ -13,7 +13,12 @@ namespace ns3
 
 void HARQ_stats::start_fast_olla(){
     connectedAt = Simulator::Now();
+    fast_started = true;
     A_dB = -10.0;
+}
+
+bool HARQ_stats::is_fast_started(){
+    return fast_started;
 }
 
 int SelectMcs(ns3::Ptr<ns3::LteAmc> amc, int cqi, double offset)
